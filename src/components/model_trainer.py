@@ -16,7 +16,7 @@ from xgboost import XGBRegressor
 from src.exception import CostumException
 from src.logger import logging
 
-from src.utils import save_object
+from src.utils import save_object,evaluate_models
 
 @dataclass
 class modelTrainerConfig:
@@ -46,7 +46,12 @@ class modelTrainer:
                 "AdaBoost Regressor": AdaBoostRegressor(),
             }
             
-            model_report:dict=evaluate_model(X_train=X_train, y_train=y_train,X_test=X_test, y_test=y_test, models=models)
-            
+            model_report:dict=evaluate_models(X_train=X_train, y_train=y_train,X_test=X_test, y_test=y_test, models=models)
+            #best model score
+            best_model_score = max(sorted(model_report.values()))
+            #best model name  
+            best_model_name =list(model_report.keys())[
+                list(model_report.values()).index(best_model_score)
+            ]
         except:
             pas
