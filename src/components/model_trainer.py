@@ -53,5 +53,17 @@ class modelTrainer:
             best_model_name =list(model_report.keys())[
                 list(model_report.values()).index(best_model_score)
             ]
-        except:
+            best_model = models[best_model_name]
+            if best_model_score<0.6:
+                raise CostumException("no best model found")
+            logging.info(f"best found lodel in both training and testing dataset")
+            
+            save_object(
+                file_path=self.model_trainer_config.trained_model_file_path, 
+                obj=best_model
+            )
+            predicted=best_model.predct(X_test)
+            r2_square=r2_score(y_test, predicted)
+            return r2_square
+        except Exception:
             pas
