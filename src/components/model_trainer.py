@@ -13,7 +13,7 @@ from sklearn.neighbors import KNeighborsRegressor
 from sklearn.tree import DecisionTreeRegressor
 from xgboost import XGBRegressor
 
-from src.exception import CostumException
+from src.exception import CustomException
 from src.logger import logging
 
 from src.utils import save_object,evaluate_models
@@ -26,7 +26,7 @@ class modelTrainer:
     def __init__(self):
         self.model_trainer_config=modelTrainerConfig()
         
-    def initiateModelTrainer(self, train_array, test_array, preprocessor_path):
+    def initiateModelTrainer(self, train_array, test_array):
         try:
             logging.info("Split training and test input data")
             X_train, y_train, X_test, y_test=(
@@ -55,15 +55,15 @@ class modelTrainer:
             ]
             best_model = models[best_model_name]
             if best_model_score<0.6:
-                raise CostumException("no best model found")
+                raise CustomException("no best model found")
             logging.info(f"best found lodel in both training and testing dataset")
             
             save_object(
                 file_path=self.model_trainer_config.trained_model_file_path, 
                 obj=best_model
             )
-            predicted=best_model.predct(X_test)
+            predicted=best_model.predict(X_test)
             r2_square=r2_score(y_test, predicted)
             return r2_square
-        except Exception:
-            pas
+        except Exception as e:
+            raise CustomException(e, sys)
