@@ -45,8 +45,38 @@ class modelTrainer:
                 "Catboosting Regressor": CatBoostRegressor(),
                 "AdaBoost Regressor": AdaBoostRegressor(),
             }
-            
-            model_report:dict=evaluate_models(X_train=X_train, y_train=y_train,X_test=X_test, y_test=y_test, models=models)
+            params = {
+                "Random Forest": {
+                    "n_estimators": [8, 16, 32, 64, 128, 256]
+                },
+                "Decision tree": {
+                    "criterion": ["squared_error", "friedman_mse", "absolute_error"]
+                },
+                "Gradient boosting": {
+                    "learning_rate": [0.1, 0.01, 0.05, 0.001],
+                    "subsample": [0.6, 0.7, 0.8, 0.9],
+                    "n_estimators": [8, 16, 32, 64, 128]
+                },
+                "linear regression": {},
+                "K-neighbors regressor": {
+                    "n_neighbors": [3, 5, 7, 9, 11],
+                    "weights": ["uniform", "distance"]
+                },
+                "XGBRegressor": {
+                    "learning_rate": [0.1, 0.01, 0.05, 0.001],
+                    "n_estimators": [8, 16, 32, 64, 128]
+                },
+                "Catboosting Regressor": {
+                    "depth": [6, 8, 10],
+                    "learning_rate": [0.01, 0.05, 0.1],
+                    "iterations": [30, 50, 100]
+                },
+                "AdaBoost Regressor": {
+                    "learning_rate": [0.1, 0.01, 0.5, 0.001],
+                    "n_estimators": [8, 16, 32, 64, 128]
+                }
+            }
+            model_report:dict=evaluate_models(X_train=X_train, y_train=y_train,X_test=X_test, y_test=y_test, models=models, param=params)
             #best model score
             best_model_score = max(sorted(model_report.values()))
             #best model name  
